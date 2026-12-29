@@ -20,14 +20,14 @@ impl VoiceRecorder {
             .default_input_config()
             .map_err(|e| format!("mic config: {e}"))?;
 
-        let sample_rate = cfg.sample_rate().0;
+        let sample_rate = cfg.sample_rate();
         let channels = cfg.channels() as usize;
         let buf: Arc<Mutex<Vec<i16>>> = Arc::new(Mutex::new(Vec::new()));
         let buf_clone = buf.clone();
 
         let stream = match cfg.sample_format() {
             cpal::SampleFormat::F32 => device.build_input_stream(
-                &cfg.into(),
+                cfg.into(),
                 move |data: &[f32], _| {
                     if let Ok(mut out) = buf_clone.lock() {
                         for frame in data.chunks(channels) {
@@ -40,7 +40,7 @@ impl VoiceRecorder {
                 None,
             ),
             cpal::SampleFormat::I16 => device.build_input_stream(
-                &cfg.into(),
+                cfg.into(),
                 move |data: &[i16], _| {
                     if let Ok(mut out) = buf_clone.lock() {
                         for frame in data.chunks(channels) {

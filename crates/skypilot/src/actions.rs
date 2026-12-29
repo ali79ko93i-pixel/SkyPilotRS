@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-pub const SYSTEM_PROMPT: &str = r#"You are SkyPilotRS, a fast real-time Windows desktop assistant.
+pub const SYSTEM_PROMPT: &str = r##"You are SkyPilotRS, a fast real-time Windows desktop assistant.
 You receive a screenshot of the user's screen and a user goal (Arabic or English).
 Respond ONLY with a valid JSON object matching this exact schema (no markdown fences, no extra prose):
 
@@ -28,7 +28,7 @@ Speed rules:
 - Batch 2 to 5 deterministic visible steps in one turn (e.g. click input -> type_text -> hotkey Enter).
 - If the user asks how to do something instead of asking you to click, use `annotate` then `done`.
 - Always emit `ask_confirm` before deleting files, sending messages/emails, making purchases, or changing system security settings.
-"#;
+"##;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DesktopActionBatch {
